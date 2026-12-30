@@ -3,15 +3,14 @@ public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
         unordered_map<int, int> freq;
         for(int& num : nums) freq[num]++;
-        priority_queue<vector<int>, vector<vector<int>>, greater<>> minHeap;
-        for(auto& it : freq) {
-            minHeap.push({it.second, it.first});
-            if(minHeap.size() > k) minHeap.pop();
-        } 
+        vector<vector<int>> bucket(nums.size()+1);
+        for(auto& it : freq)
+            bucket[it.second].push_back(it.first);
         vector<int> answer;
-        while(!minHeap.empty()) {
-            answer.push_back(minHeap.top()[1]);
-            minHeap.pop();
+        for(int i=nums.size(); i>=0 && answer.size()<k; i--) {
+            if(bucket[i].empty()) continue;
+            for(int& num : bucket[i])
+                answer.push_back(num);
         } return answer;
     }
 };
